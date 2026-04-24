@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeEscape | Smart Hotel Emergency Response</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;500;700&family=Syne:wght@800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <canvas id="bg-canvas"></canvas>
+
+    <nav class="glass">
+        <a href="#home" class="logo">
+            <img src="assets/logo.svg" alt="SafeEscape Logo" width="24" height="24">
+            <div class="logo-text">Safe<span>Escape</span></div>
+        </a>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#map">Hotel Map</a>
+            <a href="#demo">Emergency Demo</a>
+            <a href="#languages">Languages</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <div class="nav-right">
+            <div class="guest-counter" title="Live Guest Count">
+                🏨 <span id="nav-guest-count">0</span>
+            </div>
+            <button class="theme-toggle" id="theme-btn">🌙</button>
+            <a href="#demo" class="btn btn-primary" style="padding: 8px 16px; font-size: 0.9rem;">Request Demo</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home">
+        <div class="hero-content fade-in">
+            <h1>Smart Hotel<br><span style="color: var(--accent-red)">Emergency Response</span></h1>
+            <p>A production-grade evacuation system offering instant multi-channel alerts, indoor navigation, and real-time tracking for ultimate guest safety.</p>
+            <div class="hero-btns">
+                <a href="#demo" class="btn btn-primary">Trigger Simulation</a>
+                <a href="#features" class="btn btn-secondary">Explore Features</a>
+            </div>
+            <div class="stat-grid">
+                <div class="glass stat-card">
+                    <h3 class="counter" data-target="1240">0</h3>
+                    <p>Evacuated Safely</p>
+                </div>
+                <div class="glass stat-card alert">
+                    <h3 class="counter" data-target="12">0</h3>
+                    <p>In Progress</p>
+                </div>
+                <div class="glass stat-card pending">
+                    <h3 class="counter" data-target="5">0</h3>
+                    <p>Unconfirmed</p>
+                </div>
+                <div class="glass stat-card staff">
+                    <h3 class="counter" data-target="45">0</h3>
+                    <p>Staff Active</p>
+                </div>
+            </div>
+        </div>
+        <div class="hero-mockup glass fade-in">
+            <div class="live-toast">🚨 Fire Alert - Floor 12</div>
+            <svg viewBox="0 0 400 400" width="100%" height="100%">
+                <!-- Mockup Map Visuals -->
+                <rect x="50" y="50" width="300" height="300" rx="10" fill="none" stroke="var(--glass-border)" stroke-width="2"/>
+                <rect x="150" y="150" width="100" height="100" rx="5" fill="none" stroke="var(--glass-border)" stroke-width="2"/>
+                <!-- Dots representing people -->
+                <circle cx="100" cy="100" r="6" fill="var(--accent-teal)">
+                    <animate attributeName="opacity" values="0.5;1;0.5" dur="2s" repeatCount="indefinite" />
+                </circle>
+                <circle cx="120" cy="80" r="6" fill="var(--accent-teal)" />
+                <circle cx="300" cy="200" r="6" fill="var(--accent-teal)" />
+                <circle cx="280" cy="100" r="6" fill="var(--accent-amber)" />
+                <circle cx="200" cy="300" r="6" fill="var(--accent-amber)" />
+                <circle cx="90" cy="280" r="6" fill="var(--accent-blue)" /> <!-- Staff -->
+                <circle cx="320" cy="320" r="6" fill="var(--accent-blue)" />
+                <circle cx="200" cy="80" r="8" fill="var(--accent-red)">
+                    <animate attributeName="r" values="6;10;6" dur="1s" repeatCount="indefinite" />
+                </circle> <!-- Alert source -->
+                
+                <!-- Exit arrows -->
+                <g transform="translate(50, 200)">
+                    <rect x="-15" y="-10" width="30" height="20" rx="3" fill="var(--accent-teal)"/>
+                    <text x="0" y="3" fill="white" font-size="8" text-anchor="middle" font-family="sans-serif" font-weight="bold">EXIT</text>
+                </g>
+                <g transform="translate(350, 200)">
+                    <rect x="-15" y="-10" width="30" height="20" rx="3" fill="var(--accent-teal)"/>
+                    <text x="0" y="3" fill="white" font-size="8" text-anchor="middle" font-family="sans-serif" font-weight="bold">EXIT</text>
+                </g>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features">
+        <h2 class="section-title fade-in">System Features</h2>
+        <div class="features-grid">
+            <div class="feature-card glass fade-in">
+                <div class="feature-icon" style="color: var(--accent-red)">🚨</div>
+                <h3>Instant Multi-Channel Alerts</h3>
+                <p>Broadcast critical alerts instantly via push notifications, SMS, and in-room smart devices.</p>
+            </div>
+            <div class="feature-card glass fade-in">
+                <div class="feature-icon" style="color: var(--accent-teal)">🧭</div>
+                <h3>Indoor Exit Navigation</h3>
+                <p>Dynamic routing provides guests with the fastest, safest path to the nearest available exit.</p>
+            </div>
+            <div class="feature-card glass fade-in">
+                <div class="feature-icon" style="color: var(--accent-blue)">📞</div>
+                <h3>Auto Emergency Dispatch</h3>
+                <p>Automatically notify local emergency services with precise location and incident details.</p>
+            </div>
+            <div class="feature-card glass fade-in">
+                <div class="feature-icon" style="color: var(--accent-amber)">📍</div>
+                <h3>Real-Time Evacuation Tracking</h3>
+                <p>Monitor guest statuses (safe, pending, unknown) live during an emergency.</p>
+            </div>
+            <div class="feature-card glass fade-in">
+                <div class="feature-icon" style="color: white">🌐</div>
+                <h3>Multilingual Alerts</h3>
+                <p>Auto-translated notifications ensuring all guests understand instructions in over 30 languages.</p>
+            </div>
+            <div class="feature-card glass fade-in">
+                <div class="feature-icon" style="color: #9c27b0">⚙️</div>
+                <h3>Hotel PMS Integration</h3>
+                <p>Seamlessly syncs with your Property Management System to know exactly who is in which room.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section id="map">
+        <h2 class="section-title fade-in">Interactive Hotel Map</h2>
+        <div id="map-container" class="fade-in">
+            <div class="map-view glass">
+                <div class="map-controls">
+                    <div>
+                        <label for="floor-select"><strong>Floor:</strong></label>
+                        <select id="floor-select" class="form-control" style="display:inline-block; width:auto; padding:5px 10px; margin-left:10px;">
+                            <!-- Populated via JS -->
+                        </select>
+                    </div>
+                    <div>
+                        <label><input type="checkbox" id="heatmap-toggle"> Show Heatmap</label>
+                    </div>
+                </div>
+                <div class="map-area" id="map-area">
+                    <svg id="hotel-svg" viewBox="0 0 800 600">
+                        <!-- Corridors base -->
+                        <path class="map-corridor" d="M 100 100 L 700 100 L 700 500 L 100 500 Z M 250 250 L 550 250 L 550 350 L 250 350 Z" fill-rule="evenodd"/>
+                        
+                        <g id="rooms-group"></g>
+                        <g id="heatmap-group"></g>
+                        <g id="exits-group"></g>
+                        <path id="shortest-path" class="path-line" d="" />
+                        
+                        <!-- Guest Locator Dot -->
+                        <circle id="guest-locator" cx="0" cy="0" r="8" fill="var(--accent-blue)" style="display:none; filter: drop-shadow(0 0 5px var(--accent-blue));">
+                            <animate attributeName="r" values="8;12;8" dur="1.5s" repeatCount="indefinite" />
+                        </circle>
+                    </svg>
+                </div>
+                <div style="margin-top: 15px; font-size: 0.9rem; opacity: 0.8; text-align: center;">
+                    Click a room to set your location & view fastest exit route.
+                </div>
+            </div>
+            <div class="guest-panel glass">
+                <div class="guest-panel-header">
+                    <h3>Guest Check-in List</h3>
+                    <p style="font-size: 0.85rem; opacity: 0.7; margin-top: 5px;">Floor <span id="current-floor-display">1</span> Overview</p>
+                </div>
+                <div class="guest-list" id="guest-list-container">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section id="demo">
+        <h2 class="section-title fade-in">Emergency Simulation</h2>
+        <div class="demo-controls fade-in">
+            <button class="btn btn-primary" id="trigger-demo-btn">🚨 Trigger Fire Emergency</button>
+            <button class="btn btn-secondary" id="reset-demo-btn">Reset</button>
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                <input type="checkbox" id="sound-toggle"> 🔊 Sound
+            </label>
+        </div>
+        <div class="timeline" id="event-timeline">
+            <!-- Events injected via JS -->
+        </div>
+    </section>
+
+    <!-- Languages Section -->
+    <section id="languages">
+        <div style="text-align: center; max-width: 800px; margin: 0 auto;" class="fade-in">
+            <h2 class="section-title" style="margin-bottom: 20px;">Multilingual Support</h2>
+            <p style="font-size: 1.1rem; opacity: 0.8;">Emergency instructions are automatically delivered in the guest's preferred language, eliminating confusion during critical moments.</p>
+        </div>
+        <div class="lang-grid" id="lang-grid">
+            <!-- Chips injected via JS -->
+        </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section id="contact">
+        <div class="fade-in">
+            <h2 class="section-title" style="text-align: left;">Report an Issue</h2>
+            <p style="margin-bottom: 30px; opacity: 0.8; font-size: 1.1rem; line-height: 1.6;">
+                Use this form to securely report non-critical incidents or contact the management. Submissions are stored locally for admin review.
+            </p>
+            <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                <div class="glass" style="padding: 20px; border-radius: 12px; flex: 1; min-width: 200px;">
+                    <h3 style="margin-bottom: 10px;">Security Desk</h3>
+                    <p style="opacity: 0.7;">+1 (555) 019-8273</p>
+                </div>
+                <div class="glass" style="padding: 20px; border-radius: 12px; flex: 1; min-width: 200px;">
+                    <h3 style="margin-bottom: 10px;">Medical Bay</h3>
+                    <p style="opacity: 0.7;">Ext. 911</p>
+                </div>
+            </div>
+        </div>
+        <div class="form-container glass fade-in">
+            <form id="report-form">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="form-name" class="form-control" required>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label>Room Number</label>
+                        <input type="text" id="form-room" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Floor</label>
+                        <input type="number" id="form-floor" class="form-control" required>
+                    </div>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" id="form-phone" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Issue Type</label>
+                        <select id="form-type" class="form-control" required>
+                            <option value="">Select...</option>
+                            <option value="Fire">Fire Hazard</option>
+                            <option value="Medical">Medical Emergency</option>
+                            <option value="Security">Security Threat</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Message</label>
+                    <textarea id="form-msg" class="form-control" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Report</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Admin Panel -->
+    <section id="admin">
+        <h2 class="section-title fade-in">Admin Console</h2>
+        
+        <div class="admin-login glass fade-in" id="admin-login-view">
+            <h3 style="margin-bottom: 20px;">Staff Authentication</h3>
+            <p style="margin-bottom: 30px; opacity: 0.7; font-size: 0.9rem;">Default credentials: admin / safeescape2025</p>
+            <div class="form-group">
+                <input type="text" id="admin-user" class="form-control" placeholder="Username">
+            </div>
+            <div class="form-group">
+                <input type="password" id="admin-pass" class="form-control" placeholder="Password">
+            </div>
+            <div id="admin-error" style="color: var(--accent-red); margin-bottom: 15px; font-size: 0.9rem; display: none;">Invalid credentials</div>
+            <button id="admin-login-btn" class="btn btn-primary" style="width: 100%;">Secure Login</button>
+        </div>
+
+        <div class="admin-dashboard glass fade-in" id="admin-dashboard-view">
+            <div class="admin-header">
+                <div>
+                    <h3>Incident Reports</h3>
+                    <p style="opacity: 0.7; font-size: 0.9rem; margin-top: 5px;">Total Submissions: <span id="admin-count-badge" style="background: var(--accent-red); padding: 2px 8px; border-radius: 10px; color: white;">0</span></p>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <button class="btn btn-secondary" id="admin-export-btn">📄 Export CSV</button>
+                    <button class="btn btn-secondary" id="admin-clear-btn" style="color: var(--accent-red); border-color: rgba(226,75,74,0.3);">🗑 Clear All</button>
+                    <button class="btn btn-primary" id="admin-logout-btn">Logout</button>
+                </div>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Name</th>
+                            <th>Location</th>
+                            <th>Type</th>
+                            <th>Message</th>
+                            <th>Contact</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-table-body">
+                        <!-- Populated via JS -->
+                    </tbody>
+                </table>
+                <div id="admin-empty-state" style="text-align: center; padding: 40px; opacity: 0.5; display: none;">
+                    No reports submitted yet.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Toast Notification -->
+    <div id="success-toast" class="toast">Report submitted successfully!</div>
+
+    <!-- Scripts -->
+    <script src="js/storage.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/admin.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
